@@ -3,10 +3,6 @@
 #include <physical_layouts.dtsi>
 
 / {
-  chosen {
-    zmk,matrix_transform = &default_transform;
-  };
-
   kscan: kscan {
     compatible = "zmk,kscan-gpio-ec";
     label = "KSCAN";
