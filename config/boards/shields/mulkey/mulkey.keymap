@@ -9,12 +9,10 @@
 #include <behaviors/runtime_macro.dtsi>
 #include <behaviors/runtime-sensor-rotate.dtsi>
 
-
 #define NAV_L 1
 #define OTHER_L 2
 #define NUM_L 3
 #define SYM_L 4
-
 
 &mouse_runtime_input_processor {
     temp-layer-enabled;
@@ -23,7 +21,6 @@
     temp-layer-deactivation-delay-ms = <400>;
 };
 
-
 &scroll_runtime_input_processor {
     inertia-enabled;
     inertia-threshold = <1>;
@@ -31,7 +28,6 @@
     inertia-decay-percent = <3>;
     inertia-fast-threshold = <0>;
 };
-
 
 / {
     encoder_runtime_input_processor: encoder_runtime_input_processor {
@@ -66,13 +62,21 @@
 #undef ZMK_POINTING_DEFAULT_SCRL_VAL
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 80
 
-
-
 // Using layer taps on thumbs, having quick tap as well helps w/ repeating space/backspace
 &lt { quick_tap_ms = <200>; };
 
 / {
     behaviors {
+        hm: homerow_mods {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+        };
+
         scroll_up_down: behavior_sensor_rotate_mouse_wheel_up_down {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             label = "ENCODER_MSC_DOWN_UP";
