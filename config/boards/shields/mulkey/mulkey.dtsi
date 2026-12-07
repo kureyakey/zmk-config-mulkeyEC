@@ -10,7 +10,6 @@
 / {
   chosen {
     zmk,matrix_transform = &default_transform;
-    zmk,physical-layout = &default_layout;
   };
 
   trackball_listener: trackball_listener {
@@ -87,6 +86,13 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5)         RC(3,6) RC(3,7) RC(3,8)
 >;
   };
 };
+
+
+trackball_listener: trackball_listener {
+      compatible = "zmk,input-listener";
+      status = "disabled";
+   };
+
 
 &i2c0 {
   status = "disabled";
