@@ -1,13 +1,13 @@
 file_format: "1"
-id: tako
-name: Tako
+id: mulkey
+name: Mulkey
 type: shield
-url: https://github.com/ssbb/tako/
+url: https://github.com/ssbb/mulkey/
 requires: [pro_micro]
 exposes: []
 features:
   - keys
   - display
 siblings:
-  - tako_left
-  - tako_right
+  - mulkey_left
+  - mulkey_right

@@ -1,0 +1,5 @@
+config SHIELD_MULKEY_LEFT
+  def_bool $(shields_list_contains,mulkey_left)
+
+config SHIELD_MULKEY_RIGHT
+  def_bool $(shields_list_contains,mulkey_right)

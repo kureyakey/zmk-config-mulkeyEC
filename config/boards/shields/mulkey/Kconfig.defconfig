@@ -1,14 +1,14 @@
-if SHIELD_TAKO_LEFT
+if SHIELD_MULKEY_LEFT
 
 config ZMK_KEYBOARD_NAME
-  default "Tako"
+  default "Mulkey"
 
 config ZMK_SPLIT_ROLE_CENTRAL
   default y
 
 endif
 
-if SHIELD_TAKO_LEFT || SHIELD_TAKO_RIGHT
+if SHIELD_MULKEY_LEFT || SHIELD_MULKEY_RIGHT
 
 config ZMK_SPLIT
   default y

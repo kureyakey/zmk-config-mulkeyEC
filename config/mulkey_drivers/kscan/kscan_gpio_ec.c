@@ -34,7 +34,7 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #define INST_MATRIX_LEN(n) (INST_ROWS_LEN(n) * INST_COL_CHANNELS_LEN(n))
 
 // clang-format off
-#if IS_ENABLED(CONFIG_SHIELD_TAKO_LEFT)
+#if IS_ENABLED(CONFIG_SHIELD_MULKEY_LEFT)
 
 /* LEFT HAND */
 const uint16_t actuation_threshold[] = {
