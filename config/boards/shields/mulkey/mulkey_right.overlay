@@ -6,30 +6,11 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <physical_layouts.dtsi>
 
-
 / {
   chosen {
     zmk,kscan = &kscan;
     zmk,physical-layout = &default_layout;
   };
-
-  trackball_listener: trackball_listener {
-        compatible = "zmk,input-listener";
-        status = "okay";
-        device = <&trackball>;
-        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-                           <&mouse_runtime_input_processor>;
-
-        scroll {
-            layers = <5>;
-            input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-                               <&zip_xy_scaler 1 40>,
-                               <&zip_xy_to_scroll_mapper>,
-                               <&scroll_runtime_input_processor>;
-        };
-    };
-};
-
 
   kscan: kscan {
     compatible = "zmk,kscan-gpio-ec";
@@ -56,6 +37,21 @@
   };
 };
 
+&trackball_listener {
+  status = "okay";
+  device = <&trackball>;
+  input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                     <&mouse_runtime_input_processor>;
+
+  scroll {
+    layers = <5>;
+    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                       <&zip_xy_scaler 1 40>,
+                       <&zip_xy_to_scroll_mapper>,
+                       <&scroll_runtime_input_processor>;
+  };
+};
+
 &default_transform {
   col-offset = <6>;
 };
@@ -78,6 +74,7 @@
       low-power-enable;
     };
   };
+};
 
 /* 0x40004000 (ID 4): SPI1 を使用 */
 &spi1 {
@@ -102,15 +99,6 @@
   };
 };
 
-
-&xiao_serial {
-  status = "disabled";
-};
-
-&uart0 {
-  status = "disabled";
-};
-
 &adc {
   #address-cells = <1>;
   #size-cells = <0>;
@@ -127,8 +115,13 @@
 };
 
 &i2c1 {
-    status = "disabled";
+  status = "disabled";
 };
 
-&xiao_serial { status = "disabled"; };
-&uart0 { status = "disabled"; };
+&xiao_serial {
+  status = "disabled";
+};
+
+&uart0 {
+  status = "disabled";
+};
