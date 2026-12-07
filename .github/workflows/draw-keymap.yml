@@ -1,0 +1,79 @@
+name: Draw okapia keymap
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "config/**"
+      - "scripts/**"
+      - ".github/workflows/draw-keymap.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  draw-keymap-svg:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout okapia
+        uses: actions/checkout@v4
+
+      - name: Checkout keymap SVG generator
+        uses: actions/checkout@v4
+        with:
+          repository: te9no/zmk-workspace
+          ref: b3e65177f7d8e4cc1685beb9dde887ac4634f67b
+          path: .keymap-svg-tools
+
+      - name: Draw keymap SVG
+        run: |
+          mkdir -p keymap-svg
+          python3 .keymap-svg-tools/scripts/generate_physical_layout_svg.py \
+            config/boards/shields/okapia/okapia.dtsi \
+            keymap-svg/okapia.svg \
+            --layout okapia_physical_layout \
+            --keymap config/okapia.keymap \
+            --key-unit-px 84
+
+      - name: Customize SVG colors, sub-fonts, layout, circles, layer titles, and wrap long labels
+        run: python3 scripts/customize_okapia_svg.py
+
+      - name: Update README.md with generated keymap SVG
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          readme_path = Path("README.md")
+          start_marker = "<!-- KEYMAP:START -->"
+          end_marker = "<!-- KEYMAP:END -->"
+          block = f"{start_marker}\n![Okapia Keymap](keymap-svg/okapia.svg)\n{end_marker}"
+
+          if readme_path.exists():
+              text = readme_path.read_text(encoding="utf-8")
+              if start_marker in text and end_marker in text:
+                  s_idx = text.index(start_marker)
+                  e_idx = text.index(end_marker) + len(end_marker)
+                  text = text[:s_idx] + block + text[e_idx:]
+              else:
+                  sep = "" if text.endswith("\n") else "\n"
+                  text = f"{text}{sep}\n## Keymap\n\n{block}\n"
+          else:
+              text = f"# okapia\n\n## Keymap\n\n{block}\n"
+
+          readme_path.write_text(text, encoding="utf-8")
+          EOF
+
+      - name: Commit updated SVG and README
+        run: |
+          git add keymap-svg/okapia.svg README.md
+          if git diff --cached --quiet; then
+            echo "Keymap SVG and README are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[Draw keymap-svg] Update okapia.svg and README.md"
+          git push origin HEAD:main
