@@ -9,9 +9,8 @@
 
 / {
   chosen {
-    zmk,matrix_transform = &default_transform;
-    zmk,physical-layout = &default_layout;
     zmk,kscan = &kscan;
+    zmk,physical-layout = &default_layout;
   };
 
   trackball_listener: trackball_listener {
@@ -29,6 +28,8 @@
                                <&scroll_runtime_input_processor>;
         };
     };
+};
+
 
   kscan: kscan {
     compatible = "zmk,kscan-gpio-ec";
