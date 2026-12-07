@@ -68,7 +68,7 @@
         ;
   };
 
-  default_transform: keymap_transform_0 {
+  default_transform: default_transform {
     compatible = "zmk,matrix-transform";
     columns = <11>;
     rows = <4>;
