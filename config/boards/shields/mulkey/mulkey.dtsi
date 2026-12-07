@@ -7,6 +7,31 @@
     zmk,matrix_transform = &default_transform;
   };
 
+  kscan: kscan {
+    compatible = "zmk,kscan-gpio-ec";
+    label = "KSCAN";
+
+    /* 左手側・共通のピン／チャンネル設定に合わせて調整してください */
+    row-gpios
+      = <&gpio0 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
+      , <&gpio1 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
+      , <&gpio0 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
+      , <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
+      ;
+
+    mux-sel-gpios
+      = <&xiao_d 2 GPIO_ACTIVE_HIGH>
+      , <&xiao_d 3 GPIO_ACTIVE_HIGH>
+      , <&xiao_d 4 GPIO_ACTIVE_HIGH>
+      ;
+
+    mux-en-gpios = <&xiao_d 6 GPIO_ACTIVE_HIGH>;
+    discharge-gpios = <&xiao_d 5 GPIO_ACTIVE_HIGH>;
+    col-channels = <4 6 2 1 3>;
+    io-channels = <&adc 1>;
+    power-gpios = <&gpio0 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+  };
+
   trackball_listener: trackball_listener {
     compatible = "zmk,input-listener";
     status = "disabled";
@@ -81,8 +106,6 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5)         RC(3,6) RC(3,7) RC(3,8)
 >;
   };
 };
-
-
 
 &i2c0 {
   status = "disabled";
