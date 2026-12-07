@@ -7,11 +7,12 @@
 #include "mulkey.dtsi"
 
 / {
-  chosen {
-    zmk,kscan = &kscan;
-  };
+    chosen {
+        zmk,kscan = &kscan_composite;
+        zmk,physical-layout = &default_layout;
+    };
 
-  kscan: kscan {
+  kscan_composite: kscan_composite {
     compatible = "zmk,kscan-gpio-ec";
     label = "KSCAN";
     row-gpios
