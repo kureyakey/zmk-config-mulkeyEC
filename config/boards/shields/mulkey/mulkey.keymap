@@ -14,6 +14,14 @@
 #define NUM_L 3
 #define SYM_L 4
 
+/ {
+    chosen {
+        zmk,kscan = &kscan;
+        zmk,physical-layout = &default_layout;
+    };
+};
+
+
 &mouse_runtime_input_processor {
     temp-layer-enabled;
     temp-layer = <1>;
