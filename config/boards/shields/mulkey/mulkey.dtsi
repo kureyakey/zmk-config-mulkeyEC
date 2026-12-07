@@ -8,77 +8,71 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
 
-
 / {
   chosen {
     zmk,matrix_transform = &default_transform;
   };
 
-
-/ {
   trackball_listener: trackball_listener {
     compatible = "zmk,input-listener";
     status = "disabled";
   };
-};
 
+  default_layout: default_layout {
+    compatible = "zmk,physical-layout";
+    display-name = "default";
+    transform = <&default_transform>;
+    kscan = <&kscan>;
 
-default_layout: default_layout {
-        compatible = "zmk,physical-layout";
-        display-name = "default";
-        transform = <&default_transform>;
-        kscan = <&kscan0>;
+    keys  //                     w   h    x    y     rot    rx    ry
+        = <&key_physical_attrs 100 100    0   50       0     0     0>
+        , <&key_physical_attrs 100 100  100   25       0     0     0>
+        , <&key_physical_attrs 100 100  200    0       0     0     0>
+        , <&key_physical_attrs 100 100  300   25       0     0     0>
+        , <&key_physical_attrs 100 100  400   45       0     0     0>
 
-        keys  //                     w   h    x    y     rot    rx    ry
-            = <&key_physical_attrs 100 100    0   50       0     0     0>
-            , <&key_physical_attrs 100 100  100   25       0     0     0>
-            , <&key_physical_attrs 100 100  200    0       0     0     0>
-            , <&key_physical_attrs 100 100  300   25       0     0     0>
-            , <&key_physical_attrs 100 100  400   45       0     0     0>
+        , <&key_physical_attrs 100 100  900   45       0     0     0>
+        , <&key_physical_attrs 100 100 1000   25       0     0     0>
+        , <&key_physical_attrs 100 100 1100    0       0     0     0>
+        , <&key_physical_attrs 100 100 1200   25       0     0     0>
+        , <&key_physical_attrs 100 100 1300   50       0     0     0>
 
-            , <&key_physical_attrs 100 100  900   45       0     0     0>
-            , <&key_physical_attrs 100 100 1000   25       0     0     0>
-            , <&key_physical_attrs 100 100 1100    0       0     0     0>
-            , <&key_physical_attrs 100 100 1200   25       0     0     0>
-            , <&key_physical_attrs 100 100 1300   50       0     0     0>
+        , <&key_physical_attrs 100 100    0  150       0     0     0>
+        , <&key_physical_attrs 100 100  100  125       0     0     0>
+        , <&key_physical_attrs 100 100  200  100       0     0     0>
+        , <&key_physical_attrs 100 100  300  125       0     0     0>
+        , <&key_physical_attrs 100 100  400  145       0     0     0>
 
-            , <&key_physical_attrs 100 100    0  150       0     0     0>
-            , <&key_physical_attrs 100 100  100  125       0     0     0>
-            , <&key_physical_attrs 100 100  200  100       0     0     0>
-            , <&key_physical_attrs 100 100  300  125       0     0     0>
-            , <&key_physical_attrs 100 100  400  145       0     0     0>
+        , <&key_physical_attrs 100 100  900  145       0     0     0>
+        , <&key_physical_attrs 100 100 1000  125       0     0     0>
+        , <&key_physical_attrs 100 100 1100  100       0     0     0>
+        , <&key_physical_attrs 100 100 1200  125       0     0     0>
+        , <&key_physical_attrs 100 100 1300  150       0     0     0>
 
-            , <&key_physical_attrs 100 100  900  145       0     0     0>
-            , <&key_physical_attrs 100 100 1000  125       0     0     0>
-            , <&key_physical_attrs 100 100 1100  100       0     0     0>
-            , <&key_physical_attrs 100 100 1200  125       0     0     0>
-            , <&key_physical_attrs 100 100 1300  150       0     0     0>
+        , <&key_physical_attrs 100 100    0  250       0     0     0>
+        , <&key_physical_attrs 100 100  100  225       0     0     0>
+        , <&key_physical_attrs 100 100  200  200       0     0     0>
+        , <&key_physical_attrs 100 100  300  225       0     0     0>
+        , <&key_physical_attrs 100 100  400  245       0     0     0>
 
-            , <&key_physical_attrs 100 100    0  250       0     0     0>
-            , <&key_physical_attrs 100 100  100  225       0     0     0>
-            , <&key_physical_attrs 100 100  200  200       0     0     0>
-            , <&key_physical_attrs 100 100  300  225       0     0     0>
-            , <&key_physical_attrs 100 100  400  245       0     0     0>
+        , <&key_physical_attrs 100 100  900  245       0     0     0>
+        , <&key_physical_attrs 100 100 1000  225       0     0     0>
+        , <&key_physical_attrs 100 100 1100  200       0     0     0>
+        , <&key_physical_attrs 100 100 1200  225       0     0     0>
+        , <&key_physical_attrs 100 100 1300  250       0     0     0>
 
-            , <&key_physical_attrs 100 100  900  245       0     0     0>
-            , <&key_physical_attrs 100 100 1000  225       0     0     0>
-            , <&key_physical_attrs 100 100 1100  200       0     0     0>
-            , <&key_physical_attrs 100 100 1200  225       0     0     0>
-            , <&key_physical_attrs 100 100 1300  250       0     0     0>
+        , <&key_physical_attrs 100 100    0  350       0     0     0>
+        , <&key_physical_attrs 100 100  100  325       0     0     0>
+        , <&key_physical_attrs 100 100  200  300       0     0     0>
+        , <&key_physical_attrs 100 100  350  350       0     0     0>
+        , <&key_physical_attrs 100 100  530  250    1000 (-100) (-100)>
+        , <&key_physical_attrs 100 100  710   50    2500 (-100) (-100)>
 
-            , <&key_physical_attrs 100 100    0  350       0     0     0>
-            , <&key_physical_attrs 100 100  100  325       0     0     0>
-            , <&key_physical_attrs 100 100  200  300       0     0     0>
-            , <&key_physical_attrs 100 100  350  350       0     0     0>
-            , <&key_physical_attrs 100 100  530  250    1000 (-100) (-100)>
-            , <&key_physical_attrs 100 100  710   50    2500 (-100) (-100)>
-
-            , <&key_physical_attrs 100 100  450  730 (-2500) (-100) (-100)>
-            , <&key_physical_attrs 100 100  760  530 (-1000) (-100) (-100)>
-            , <&key_physical_attrs 100 100 1300  350       0     0     0>
-            ;
+        , <&key_physical_attrs 100 100  450  730 (-2500) (-100) (-100)>
+        , <&key_physical_attrs 100 100  760  530 (-1000) (-100) (-100)>
+        , <&key_physical_attrs 100 100 1300  350       0     0     0>
+        ;
   };
-
 
   default_transform: keymap_transform_0 {
     compatible = "zmk,matrix-transform";
@@ -93,8 +87,6 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5)         RC(3,6) RC(3,7) RC(3,8)
 >;
   };
 };
-
-
 
 &i2c0 {
   status = "disabled";
