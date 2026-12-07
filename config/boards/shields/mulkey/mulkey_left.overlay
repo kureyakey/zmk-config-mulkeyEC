@@ -1,9 +1,5 @@
-/*
- * Copyright (c) 2023 ssbb
- *
- * SPDX-License-Identifier: MIT
- */
-
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
 #include "mulkey.dtsi"
 
 / {
@@ -36,6 +32,11 @@
   };
 };
 
+&default_layout {
+    kscan = <&kscan_composite>;
+};
+
+
 &adc {
   #address-cells = <1>;
   #size-cells = <0>;
@@ -51,6 +52,5 @@
   };
 };
 
-// &nice_view_spi {
-//     cs-gpios = <&xiao_d 7 GPIO_ACTIVE_HIGH>;
-// };
+&xiao_serial { status = "disabled"; };
+&uart0 { status = "disabled"; };
