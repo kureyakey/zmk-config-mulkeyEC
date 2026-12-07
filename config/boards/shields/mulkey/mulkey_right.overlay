@@ -12,10 +12,11 @@
 #include <physical_layouts.dtsi>
 
 / {
-  chosen {
-    zmk,kscan = &kscan;
-    zmk,physical-layout = &default_layout;
-  };
+    chosen {
+        zmk,kscan = &kscan;
+        zmk,physical-layout = &physical_layout0;
+    };
+};
 
   trackball_listener: trackball_listener {
     compatible = "zmk,input-listener";
