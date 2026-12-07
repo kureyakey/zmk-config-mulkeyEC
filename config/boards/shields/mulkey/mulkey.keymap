@@ -21,7 +21,6 @@
     };
 };
 
-
 &mouse_runtime_input_processor {
     temp-layer-enabled;
     temp-layer = <1>;
@@ -71,7 +70,7 @@
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 80
 
 // Using layer taps on thumbs, having quick tap as well helps w/ repeating space/backspace
-&lt { quick_tap_ms = <200>; };
+&lt { quick-tap-ms = <200>; };
 
 / {
     behaviors {
