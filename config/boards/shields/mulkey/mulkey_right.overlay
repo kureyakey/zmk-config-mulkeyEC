@@ -1,3 +1,4 @@
+```dts
 /*
  * Copyright (c) 2023 ssbb
  * SPDX-License-Identifier: MIT
@@ -11,6 +12,8 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <physical_layouts.dtsi>
 
+#define TRACKBALL_INVERT (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+
 / {
   chosen {
     zmk,matrix_transform = &default_transform;
@@ -22,11 +25,11 @@
     compatible = "zmk,input-listener";
     status = "okay";
     device = <&trackball>;
-    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
+    input-processors = <&zip_xy_transform TRACKBALL_INVERT>;
 
     scroll {
       layers = <5>;
-      input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+      input-processors = <&zip_xy_transform TRACKBALL_INVERT>,
                          <&zip_xy_scaler 1 40>,
                          <&zip_xy_to_scroll_mapper>;
     };
@@ -35,6 +38,7 @@
   kscan: kscan {
     compatible = "zmk,kscan-gpio-ec";
     label = "KSCAN";
+
     row-gpios
       = <&gpio0 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
       , <&gpio1 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
@@ -120,7 +124,7 @@
   };
 };
 
-/* 0x40003000 (ID 3): I2C0 を使用（SPI1 とベースアドレスが別なので競合しない） */
+/* 0x40003000 (ID 3): I2C0 を使用 */
 &i2c0 {
   status = "okay";
   pinctrl-0 = <&i2c0_default>;
@@ -137,13 +141,18 @@
   };
 };
 
-/* 0x40004000 (ID 4): SPI1 と競合するため I2C1 は無効化 */
+/* I2C1 は無効化 */
 &i2c1 {
   status = "disabled";
 };
 
-&xiao_serial { status = "disabled"; };
-&uart0 { status = "disabled"; };
+&xiao_serial {
+  status = "disabled";
+};
+
+&uart0 {
+  status = "disabled";
+};
 
 &adc {
   #address-cells = <1>;
@@ -159,3 +168,4 @@
     zephyr,input-positive = <NRF_SAADC_AIN1>; /* P0.03 */
   };
 };
+```
