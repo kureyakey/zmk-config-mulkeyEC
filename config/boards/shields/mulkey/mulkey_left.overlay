@@ -50,6 +50,6 @@
   };
 };
 
-// &nice_view_spi {
-//     cs-gpios = <&xiao_d 7 GPIO_ACTIVE_HIGH>;
-// };
+&nice_view_spi {
+    cs-gpios = <&gpio1 12 GPIO_ACTIVE_HIGH>;   /* CS: P1.12 (D7) */
+};
