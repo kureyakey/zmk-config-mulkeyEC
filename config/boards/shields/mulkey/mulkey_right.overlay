@@ -97,7 +97,7 @@
   pinctrl-names = "default", "sleep";
   cs-gpios = <&gpio1 12 GPIO_ACTIVE_LOW>;   /* CS: P1.12 (D7) */
 
-      trackball: trackball@0 {
+    trackball: trackball@0 {
     status = "okay";
     compatible = "pixart,pmw3610";
     reg = <0>;
@@ -106,5 +106,6 @@
 
     zephyr,axis-x = <INPUT_REL_Y>;
     zephyr,axis-y = <INPUT_REL_X>;
+    zephyr,invert-y;
   };
 };
