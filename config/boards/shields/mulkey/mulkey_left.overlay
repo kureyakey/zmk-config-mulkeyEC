@@ -34,12 +34,12 @@
     power-gpios = <&gpio0 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
   };
 
-  /* 右手側トラックボールの入力を受け取る */
+   /* 右手側トラックボールの入力を受け取る */
   split_inputs {
     #address-cells = <1>;
     #size-cells = <0>;
 
-    trackball_split: trackball_split {
+    trackball_split: trackball_split@0 {
       compatible = "zmk,input-split";
       reg = <0>;
     };
