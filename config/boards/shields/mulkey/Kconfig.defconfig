@@ -1,4 +1,4 @@
-if SHIELD_MULKEY_LEFT
+if SHIELD_MULKEY_RIGHT
 
 config ZMK_KEYBOARD_NAME
   default "Mulkey"
