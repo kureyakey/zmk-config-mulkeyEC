@@ -5,6 +5,7 @@
  */
 
 #include "mulkey.dtsi"
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 / {
   chosen {
@@ -33,6 +34,12 @@
     io-channels = <&adc 1>;
     power-gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
   };
+
+  /* トラックボールの動きを(スプリット経由で)セントラルへ送る */
+  trackball_listener: trackball_listener {
+    compatible = "zmk,input-listener";
+    device = <&trackball>;
+  };
 };
 
 &default_transform {
@@ -59,3 +66,42 @@
  *     cs-gpios = <&xiao_d 7 GPIO_ACTIVE_HIGH>;
  * };
  */
+
+/* ---------- PMW3610 trackball (3-wire SPI) ---------- */
+
+&pinctrl {
+  /* 3線式SPI: SDIO(P1.14)を MOSI と MISO の両方に割り当てる */
+  trackball_spi_default: trackball_spi_default {
+    group1 {
+      psels = <NRF_PSEL(SPIM_SCK,  1, 13)>,
+              <NRF_PSEL(SPIM_MOSI, 1, 14)>,
+              <NRF_PSEL(SPIM_MISO, 1, 14)>;
+    };
+  };
+
+  trackball_spi_sleep: trackball_spi_sleep {
+    group1 {
+      psels = <NRF_PSEL(SPIM_SCK,  1, 13)>,
+              <NRF_PSEL(SPIM_MOSI, 1, 14)>,
+              <NRF_PSEL(SPIM_MISO, 1, 14)>;
+      low-power-enable;
+    };
+  };
+};
+
+&spi2 {
+  status = "okay";
+  compatible = "nordic,nrf-spim";
+  pinctrl-0 = <&trackball_spi_default>;
+  pinctrl-1 = <&trackball_spi_sleep>;
+  pinctrl-names = "default", "sleep";
+  cs-gpios = <&gpio1 12 GPIO_ACTIVE_LOW>;   /* CS: P1.12 (D7) */
+
+  trackball: trackball@0 {
+    status = "okay";
+    compatible = "pixart,pmw3610";
+    reg = <0>;
+    spi-max-frequency = <2000000>;
+    irq-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>; /* MOTION: P1.15 (D10) */
+  };
+};
