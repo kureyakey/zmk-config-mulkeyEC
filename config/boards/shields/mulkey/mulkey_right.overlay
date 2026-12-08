@@ -102,6 +102,6 @@
     compatible = "pixart,pmw3610";
     reg = <0>;
     spi-max-frequency = <2000000>;
-    irq-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>; /* MOTION: P1.15 (D10) */
+    motion-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>; /* MOTION: P1.15 (D10) */
   };
 };
