@@ -35,10 +35,10 @@
     power-gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
   };
 
-  /* トラックボールの動きを(スプリット経由で)セントラルへ送る */
   trackball_listener: trackball_listener {
     compatible = "zmk,input-listener";
     device = <&trackball>;
+    input-processors = <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>;
   };
 };
 
