@@ -14,7 +14,7 @@
 ---
 include:
   - board: xiao_ble//zmk
-    shield: mulkey_left
+    shield: mulkey_left nice_view_gem
     cmake-args: -DZMK_EXTRA_MODULES="${GITHUB_WORKSPACE}/config/mulkey_drivers/"
   - board: xiao_ble//zmk
     shield: mulkey_right
