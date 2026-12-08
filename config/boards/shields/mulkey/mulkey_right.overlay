@@ -39,12 +39,12 @@
   };
 
   /* ---------- Zoom (zmk-input-zoom) ---------- */
-  zip_zoom_mapper: zip_zoom_mapper {
+    zip_zoom_mapper: zip_zoom_mapper {
     compatible = "zmk,input-processor-zoom";
     #input-processor-cells = <0>;
     event-code = <INPUT_REL_MISC>;
-    sensitivity = <1>;
-    bindings = <&kp LC(MINUS)>, <&kp LC(EQUAL)>;  /* [ズームアウト, ズームイン] Macは LG(...) */
+    sensitivity = <8>;
+    bindings = <&kp LG(MINUS)>, <&kp LG(KP_PLUS)>;  /* [ズームアウト, ズームイン] */
     track-remainders;
   };
 
