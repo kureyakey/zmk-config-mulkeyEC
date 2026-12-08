@@ -37,15 +37,26 @@
     power-gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
   };
 
+  /* ---------- Zoom (zmk-input-zoom) ---------- */
+  zip_zoom_mapper: zip_zoom_mapper {
+    compatible = "zmk,input-processor-zoom";
+    #input-processor-cells = <0>;
+    event-code = <INPUT_REL_MISC>;
+    sensitivity = <1>;
+    bindings = <&kp LC(MINUS)>, <&kp LC(EQUAL)>;  /* [ズームアウト, ズームイン] Macは LG(...) */
+    track-remainders;
+  };
+
   trackball_listener: trackball_listener {
     compatible = "zmk,input-listener";
     device = <&trackball>;
     input-processors = <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>;
   };
 
-   tps43_listener: tps43_listener {
+  tps43_listener: tps43_listener {
     compatible = "zmk,input-listener";
     device = <&tps43>;
+    input-processors = <&zip_zoom_mapper>;
   };
 };
 
@@ -104,7 +115,7 @@
   pinctrl-names = "default", "sleep";
   cs-gpios = <&gpio1 12 GPIO_ACTIVE_LOW>;   /* CS: P1.12 (D7) */
 
-    trackball: trackball@0 {
+  trackball: trackball@0 {
     status = "okay";
     compatible = "pixart,pmw3610";
     reg = <0>;
@@ -115,6 +126,7 @@
     zephyr,axis-y = <INPUT_REL_X>;
   };
 };
+
 /* ---------- TPS43 trackpad (I2C) ---------- */
 
 &pinctrl {
