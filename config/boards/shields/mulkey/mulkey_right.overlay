@@ -158,30 +158,30 @@
   pinctrl-names = "default", "sleep";
 
   tps43: iqs5xx@74 {
-        status = "okay";
-        compatible = "azoteq,iqs5xx";
-        reg = <0x74>;
-        rdy-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;
+    status = "okay";
+    compatible = "azoteq,iqs5xx";
+    reg = <0x74>;
+    rdy-gpios = <&gpio0 31 GPIO_ACTIVE_HIGH>;   /* RDY: P0.31 (修正) */
 
-        one-finger-tap;
-        press-and-hold;
-        press-and-hold-time = <250>;
-        two-finger-tap;
-        three-finger-tap;
-        three-finger-swipe;
-        three-finger-swipe-vertical;
-        three-finger-swipe-invert-x;
-        three-finger-swipe-invert-y;
-        three-finger-swipe-threshold-percent = <18>;
+    one-finger-tap;
+    press-and-hold;
+    press-and-hold-time = <250>;
+    two-finger-tap;
+    three-finger-tap;
+    three-finger-swipe;
+    three-finger-swipe-vertical;
+    three-finger-swipe-invert-x;
+    three-finger-swipe-invert-y;
+    three-finger-swipe-threshold-percent = <18>;
 
-        zoom;
-        zoom-sensitivity = <100>;
-        scroll;
-        natural-scroll-y;
-        natural-scroll-x;
-        switch-xy;
+    zoom;
+    zoom-sensitivity = <100>;
+    scroll;
+    natural-scroll-y;
+    natural-scroll-x;
+    switch-xy;
 
-        bottom-beta = <5>;
-        stationary-threshold = <5>;
-    };
+    bottom-beta = <5>;
+    stationary-threshold = <5>;
+  };
 };
