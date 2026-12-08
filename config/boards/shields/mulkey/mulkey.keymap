@@ -17,17 +17,6 @@
 // Using layer taps on thumbs, having quick tap as well helps w/ repeating space/backspace
 &lt { quick_tap_ms = <200>; };
 
-/ {
-    /* ズーム用の入力プロセッサ (右手 overlay の tps43_listener から参照) */
-    zip_zoom_mapper: zip_zoom_mapper {
-        compatible = "zmk,input-processor-zoom";
-        #input-processor-cells = <0>;
-        event-code = <INPUT_REL_MISC>;
-        sensitivity = <1>;
-        bindings = <&kp LC(MINUS)>, <&kp LC(EQUAL)>;  /* [ズームアウト, ズームイン] Macは LG(...) */
-        track-remainders;
-    };
-
     behaviors {
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
