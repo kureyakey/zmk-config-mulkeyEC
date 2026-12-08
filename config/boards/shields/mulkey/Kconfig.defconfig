@@ -8,12 +8,16 @@ config ZMK_SPLIT_ROLE_CENTRAL
 
 endif
 
+if SHIELD_MULKEY_LEFT
+
+config I2C
+    default n
+
+endif
+
 if SHIELD_MULKEY_LEFT || SHIELD_MULKEY_RIGHT
 
 config ZMK_SPLIT
   default y
-
-config I2C
-    default n
 
 endif
