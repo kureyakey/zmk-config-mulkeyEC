@@ -1,26 +1,24 @@
+/*
+ * Copyright (c) 2023 ssbb
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
 #include "mulkey.dtsi"
-#include <dt-bindings/gpio/gpio.h>
-#include <dt-bindings/zmk/matrix_transform.h>
-#include <input/processors.dtsi>
-#include <dt-bindings/zmk/input_transform.h>
-#include <zephyr/dt-bindings/input/input-event-codes.h>
-#include <physical_layouts.dtsi>
 
 / {
   chosen {
     zmk,kscan = &kscan;
-    zmk,physical-layout = &default_layout;
   };
 
   kscan: kscan {
     compatible = "zmk,kscan-gpio-ec";
     label = "KSCAN";
-
     row-gpios
-      = <&gpio0 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
-      , <&gpio1 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
-      , <&gpio0 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
-      , <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>
+      = <&gpio0 19 GPIO_ACTIVE_HIGH>
+      , <&gpio1 1 GPIO_ACTIVE_HIGH>
+      , <&gpio0 9 GPIO_ACTIVE_HIGH>
+      , <&gpio0 10 GPIO_ACTIVE_HIGH>
       ;
 
     mux-sel-gpios
@@ -33,70 +31,12 @@
     discharge-gpios = <&xiao_d 5 GPIO_ACTIVE_HIGH>;
     col-channels = <4 6 2 1 3>;
     io-channels = <&adc 1>;
-    power-gpios = <&gpio0 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-  };
-};
-
-&trackball_listener {
-  status = "okay";
-  device = <&trackball>;
-  input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-                     <&mouse_runtime_input_processor>;
-
-  scroll {
-    layers = <5>;
-    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-                       <&zip_xy_scaler 1 40>,
-                       <&zip_xy_to_scroll_mapper>,
-                       <&scroll_runtime_input_processor>;
+    power-gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
   };
 };
 
 &default_transform {
   col-offset = <6>;
-};
-
-&pinctrl {
-  /* SPI1 用 (PMW3610: 3線式半二重のため MOSI / MISO を同一ピン P1.14 に割当) */
-  spi1_default: spi1_default {
-    group1 {
-      psels = <NRF_PSEL(SPIM_SCK, 1, 13)>,
-              <NRF_PSEL(SPIM_MOSI, 1, 14)>,
-              <NRF_PSEL(SPIM_MISO, 1, 14)>;
-    };
-  };
-
-  spi1_sleep: spi1_sleep {
-    group1 {
-      psels = <NRF_PSEL(SPIM_SCK, 1, 13)>,
-              <NRF_PSEL(SPIM_MOSI, 1, 14)>,
-              <NRF_PSEL(SPIM_MISO, 1, 14)>;
-      low-power-enable;
-    };
-  };
-};
-
-/* 0x40004000 (ID 4): SPI1 を使用 */
-&spi1 {
-  status = "okay";
-  cs-gpios = <&gpio1 12 GPIO_ACTIVE_LOW>;
-  pinctrl-0 = <&spi1_default>;
-  pinctrl-1 = <&spi1_sleep>;
-  pinctrl-names = "default", "sleep";
-
-  trackball: pd@0 {
-    status = "okay";
-    compatible = "cormoran,pmw3610";
-    reg = <0>;
-    spi-max-frequency = <2000000>;
-    irq-gpios = <&gpio1 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-    evt-type = <INPUT_EV_REL>;
-    x-input-code = <INPUT_REL_X>;
-    y-input-code = <INPUT_REL_Y>;
-    cpi = <400>;
-    force-awake;
-    wakeup-source;
-  };
 };
 
 &adc {
@@ -114,14 +54,8 @@
   };
 };
 
-&i2c1 {
-  status = "disabled";
-};
-
-&xiao_serial {
-  status = "disabled";
-};
-
-&uart0 {
-  status = "disabled";
-};
+/*
+ * &nice_view_spi {
+ *     cs-gpios = <&xiao_d 7 GPIO_ACTIVE_HIGH>;
+ * };
+ */
